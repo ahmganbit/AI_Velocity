@@ -1,0 +1,56 @@
+{
+  "name": "ai-velocity-sme-accelerator",
+  "version": "1.0.0",
+  "description": "AI Velocity: SME Growth Accelerator - Premium AI course platform for SMEs",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && python src/main.py",
+    "dev:full": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "cd frontend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:docker": "docker-compose build",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "test": "cd frontend && npm run test",
+    "test:frontend": "cd frontend && npm run test",
+    "test:backend": "cd backend && python -m pytest",
+    "lint": "cd frontend && npm run lint",
+    "format": "cd frontend && npm run format",
+    "db:migrate": "cd backend && python -c \"from src.models import create_tables; create_tables()\"",
+    "db:seed": "cd backend && python scripts/seed_data.py",
+    "deploy:render": "./scripts/deploy-render.sh",
+    "deploy:vps": "./scripts/deploy-vps.sh",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && pip install -r requirements.txt",
+    "clean": "rm -rf node_modules frontend/node_modules frontend/dist backend/__pycache__ backend/src/__pycache__",
+    "setup": "cp .env.example .env && npm run install:all && npm run db:migrate"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/ai-velocity-sme-accelerator.git"
+  },
+  "keywords": [
+    "ai",
+    "velocity",
+    "sme",
+    "accelerator",
+    "business",
+    "automation",
+    "no-code",
+    "profit",
+    "small-business"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/ai-velocity-sme-accelerator/issues"
+  },
+  "homepage": "https://SMEAIPath.com"
+}

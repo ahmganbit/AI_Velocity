@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ai-course-platform
+    env: python
+    buildCommand: |
+      cd backend &&
+      pip install -r requirements.txt &&
+      cd ../frontend &&
+      npm install &&
+      npm run build &&
+      cp -r dist/* ../backend/src/static/
+    startCommand: cd backend && python src/main.py
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: PYTHONPATH
+        value: /opt/render/project/src/backend
+    healthCheckPath: /api/health
+    autoDeploy: false
+    disk:
+      name: ai-course-data
+      mountPath: /opt/render/project/src/backend/src/database
+      sizeGB: 1
+
