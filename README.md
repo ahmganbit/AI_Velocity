@@ -54,7 +54,7 @@ graph TB
 - **User Interface:** Mobile-first design with 1-thumb-tap CTAs
 - **Business Logic:** SME-proofed automation engine
 - **Data Storage:** Small business optimized database
-- **Payment Processing:** QuickBooks/Square integrated checkout
+- **Payment Processing:** Flutterwave/NowPayments/Paddle integrated checkout
 - **Hosting:** One-click deployment for non-technical owners
 
 ## 🚀 Quick Start
@@ -70,8 +70,9 @@ cp .env.example .env
 Edit `.env` with your settings:
 ```bash
 # Required: Add your payment gateway keys
-STRIPE_SECRET_KEY=sk_test_your_key
-PAYPAL_CLIENT_ID=your_paypal_id
+FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-your_key
+NOWPAYMENTS_API_KEY=your_api_key
+PADDLE_VENDOR_ID=your_vendor_id
 
 # Required: Email configuration
 MAIL_USERNAME=your-email@gmail.com
@@ -191,16 +192,17 @@ npm run db:seed          # Seed sample data
 
 ### Payment Gateways
 ```bash
-# Stripe (Recommended)
-STRIPE_PUBLISHABLE_KEY=pk_test_...
-STRIPE_SECRET_KEY=sk_test_...
-
-# PayPal
-PAYPAL_CLIENT_ID=your_id
-PAYPAL_CLIENT_SECRET=your_secret
-
-# Flutterwave (Africa)
+# Flutterwave (Recommended for Global Cards + Africa)
 FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-...
+FLUTTERWAVE_SECRET_KEY=FLWSECK_TEST-...
+
+# NowPayments (Cryptocurrency)
+NOWPAYMENTS_API_KEY=your_api_key
+NOWPAYMENTS_IPN_SECRET=your_ipn_secret
+
+# Paddle (Global Business Payments)
+PADDLE_VENDOR_ID=your_vendor_id
+PADDLE_VENDOR_AUTH_CODE=your_auth_code
 ```
 
 ### Email Setup

@@ -102,9 +102,9 @@ npm test             # Run tests (when implemented)
 - **Quizzes:** Interactive assessments
 
 ### 💳 Payment Integration
-- Stripe Elements
-- PayPal buttons
-- Flutterwave (Africa)
+- Flutterwave Elements
+- NowPayments crypto
+- Paddle checkout
 - Payment confirmation pages
 - Receipt generation
 
@@ -156,8 +156,9 @@ POST   /api/auth/register    # User registration
 GET    /api/user/profile     # Get user profile
 
 // Payment endpoints
-POST   /api/payments/stripe  # Process Stripe payment
-POST   /api/payments/paypal  # Process PayPal payment
+POST   /api/payments/flutterwave  # Process Flutterwave payment
+POST   /api/payments/nowpayments  # Process NowPayments crypto
+POST   /api/payments/paddle       # Process Paddle payment
 ```
 
 ### State Management
